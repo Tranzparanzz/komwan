@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Signature</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 40px auto; padding: 30px; background-color: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+        h1 { color: #2c3e50; font-size: 2rem; }
+        a { color: #3498db; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        textarea, input[type="text"] { width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { background-color: #e74c3c; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: background-color 0.3s ease; margin-top: 20px; }
+        button:hover { background-color: #c0392b; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/">Kembali ke Beranda</a>
+        <h1>Verify Signature ✅</h1>
+        <form>
+            <label for="verifyData">Data:</label>
+            <textarea id="verifyData" rows="6" placeholder="Masukkan data asli"></textarea>
+            <label for="signature">Signature:</label>
+            <input type="text" id="signature" placeholder="Paste signature di sini">
+            <label for="publicKey">Public Key:</label>
+            <input type="text" id="publicKey" placeholder="Paste public key di sini">
+            <button type="button" onclick="verifySignature()">Verify Signature</button>
+        </form>
+        <pre id="verifyResult"></pre>
+    </div>
+    <script>
+        const API_URL = '';
+        async function verifySignature() {
+            const data = document.getElementById('verifyData').value;
+            const signature = document.getElementById('signature').value;
+            const publicKey = document.getElementById('publicKey').value;
+            const response = await fetch(`${API_URL}/api/verify`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ data: data, signature: signature, public_key: publicKey })
+            });
+            const result = await response.json();
+            document.getElementById('verifyResult').textContent = JSON.stringify(result, null, 2);
+        }
+    </script>
+</body>
+</html>
